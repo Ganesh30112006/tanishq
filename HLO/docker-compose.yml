@@ -1,0 +1,26 @@
+services:
+  frontend:
+    build:
+      context: ./FRONTENDFORPROJECT
+      dockerfile: Dockerfile
+    container_name: Tanishq-FRONTEND
+    ports:
+      - "8082:8080"
+    depends_on:
+      - backend
+    networks:
+      - tanishq-net
+
+  backend:
+    build:
+      context: ./SpringBootSDPProject
+      dockerfile: Dockerfile
+    container_name: Tanishq-backend
+    ports:
+      - "8083:2018"
+    networks:
+      - tanishq-net
+
+networks:
+  tanishq-net:
+    driver: bridge
